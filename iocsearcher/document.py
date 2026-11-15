@@ -35,7 +35,8 @@ def open_document(filepath, create_ioc_fun=None):
         doc = Word(filepath, mime_type=mime_type)
     elif ((tokens[0] == "text") or
           (mime_type == "application/csv") or
-          (mime_type == "application/json")):
+          (mime_type == "application/json") or
+          (mime_type == "application/javascript")):
         doc = Document(filepath, mime_type=mime_type)
     else:
         log.warning("Unsupported MIME type %s for %s" % (mime_type, filepath))
