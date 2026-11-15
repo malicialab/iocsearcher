@@ -8,7 +8,8 @@ from iocsearcher.doc_base import Document
 from iocsearcher.doc_epdf import ExtendedPdf
 from iocsearcher.doc_ehtml import ExtendedHtml
 from iocsearcher.doc_word import Word
-from iocsearcher.doc_common import get_file_mime_type, word_docx_mime
+from iocsearcher.doc_common import get_file_mime_type
+from iocsearcher.doc_common import word_docx_mime,html_mime_types
 
 # Set logging
 log = logging.getLogger(__name__)
@@ -27,16 +28,14 @@ def open_document(filepath, create_ioc_fun=None):
     if tokens[1] == "pdf":
         doc = ExtendedPdf(filepath, mime_type=mime_type,
                           create_ioc_fun=create_ioc_fun)
-    elif ((mime_type == "text/html") or
-          (mime_type == "text/xml")):
-          doc = ExtendedHtml(filepath, mime_type=mime_type,
-                              create_ioc_fun=create_ioc_fun)
+    elif mime_type in html_mime_types:
+        doc = ExtendedHtml(filepath, mime_type=mime_type,
+                            create_ioc_fun=create_ioc_fun)
     elif mime_type == word_docx_mime:
         doc = Word(filepath, mime_type=mime_type)
     elif ((tokens[0] == "text") or
           (mime_type == "application/csv") or
-          (mime_type == "application/json") or
-          (mime_type == "application/javascript")):
+          (mime_type == "application/json")):
         doc = Document(filepath, mime_type=mime_type)
     else:
         log.warning("Unsupported MIME type %s for %s" % (mime_type, filepath))

@@ -5,7 +5,7 @@
 import logging
 import langdetect
 from iocsearcher.doc_common import get_file_mime_type,read_file_as_text
-from iocsearcher.doc_common import word_docx_mime
+from iocsearcher.doc_common import word_docx_mime,html_mime_types
 
 # Set logging
 log = logging.getLogger(__name__)
@@ -25,7 +25,7 @@ class Document:
     @property
     def is_html(self):
         """Return if this is an HTML page"""
-        return 'html' in self.mime_type
+        return self.mime_type in html_mime_types
 
     @property
     def is_pdf(self):

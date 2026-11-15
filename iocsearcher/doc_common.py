@@ -9,9 +9,16 @@ import magic
 # Set logging
 log = logging.getLogger(__name__)
 
-# MIME types
+# MIME type for Word
 word_docx_mime = \
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+# MIME types processed as HTML
+html_mime_types = [
+  "text/html",
+  "text/xml",
+  "application/javascript",
+]
 
 def read_raw_file(filepath):
     """Read file contents as binary string"""
