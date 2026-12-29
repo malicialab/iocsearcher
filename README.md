@@ -24,7 +24,7 @@ _iocsearcher_ can extract the following IOC types:
 - IP subnets (ip4Net)
 - Hashes (md5, sha1, sha256)
 - Email addresses (email)
-- Blockchain addresses (bitcoin, bitcoincash, cardano, dashcoin, dogecoin, ethereum, litecoin, monero, ripple, solana, stellar, tezos, tron, zcash)
+- Blockchain addresses (bitcoin, bitcoincash, cardano, dashcoin, dogecoin, ethereum, litecoin, monero, nano, ripple, solana, stellar, tezos, tron, zcash)
 - Phone numbers (phoneNumber)
 - Copyright strings (copyright)
 - CVE vulnerability identifiers (cve)
