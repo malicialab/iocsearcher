@@ -10,7 +10,7 @@ import csv
 import ipaddress
 import phonenumbers
 from base64 import b32decode
-from hashlib import sha3_256, sha256
+from hashlib import blake2b, sha3_256, sha256
 from urllib.parse import urlparse
 from intervaltree import Interval, IntervalTree
 import base58
@@ -54,6 +54,7 @@ blockchain_map = {
     'ethereum' : 'eth',
     'litecoin' : 'ltc',
     'monero' : 'xmr',
+    'nano' : 'xno',
     'ripple' : 'xrp',
     'solana' : 'sol',
     'stellar' : 'xlm',
@@ -62,6 +63,9 @@ blockchain_map = {
     'zcash' : 'zec'
 }
 blockchain_types = blockchain_map.keys()
+
+# Alphabet of the base32 encoding used by Nano addresses
+nano_alphabet = "13456789abcdefghijkmnopqrstuwxyz"
 
 # Table for computing Bitcoin Bech32 checksum
 BECH32_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
@@ -681,6 +685,26 @@ class Searcher:
         payload = decoded_address[:-4]
         checksum = keccak.new(payload).digest()[:4]
         return checksum == expected_checksum
+
+    @staticmethod
+    def is_valid_nano(s):
+        """Check if given string is a valid Nano (XNO) address"""
+        # nano_ (or legacy xrb_) + 60 base32 chars: 4 zero padding bits,
+        # 32-byte public key, 5-byte Blake2b checksum in reverse byte order
+        prefix, sep, encoded = s.partition('_')
+        if (not sep) or (prefix not in ('nano', 'xrb')) or (len(encoded) != 60):
+            return False
+        value = 0
+        for c in encoded:
+            idx = nano_alphabet.find(c)
+            if idx < 0:
+                return False
+            value = (value << 5) | idx
+        if value >> 296:
+            return False
+        raw = value.to_bytes(37, 'big')
+        public_key, checksum = raw[:32], raw[32:]
+        return blake2b(public_key, digest_size=5).digest()[::-1] == checksum
 
     @staticmethod
     def is_valid_ripple(s):
